@@ -32,8 +32,8 @@ The following is the specification of the used machine:
 | Tool Name            | Elapsed Time [ms] | STD           |
 | -------------------- | -----------------:| -------------:|
 | KyTea                |             219.6 |           2.9 |
-| Vaporetto            |              29.0 |           0.6 |
-| Vaporetto (charwise) |              25.3 |           0.4 |
+| Vaporetto            |          **29.0** |           0.6 |
+| Vaporetto (charwise) |          **25.3** |           0.4 |
 | rust-tinysegmenter   |             272.7 |           6.1 |
 |                      |                   |               |
 | MeCab (IPADic)       |             102.9 |           1.8 |
