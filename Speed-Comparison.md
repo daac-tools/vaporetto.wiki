@@ -5,16 +5,16 @@ This wiki shows the analysis speed of Vaporetto and other tokenizers and morphol
 We compared the following softwares:
 
 * [KyTea](http://www.phontron.com/kytea/) (2020-04-03)
-* [Vaporetto](https://github.com/legalforce-research/vaporetto) (v0.3.0)
+* [Vaporetto](https://github.com/legalforce-research/vaporetto) (v0.4.0)
 * [MeCab](https://taku910.github.io/mecab/) (2020-09-14)
-* [Kuromoji](https://github.com/atilika/kuromoji) (v0.9.0)
-* [Lindera](https://github.com/lindera-morphology/lindera) (v0.8.1)
-* [Sudachi](https://github.com/WorksApplications/Sudachi) (v0.5.3)
-* [sudachi.rs](https://github.com/WorksApplications/sudachi.rs) (v0.6.2)
+* [Lindera](https://github.com/lindera-morphology/lindera) (v0.13.2)
+* [sudachi.rs](https://github.com/WorksApplications/sudachi.rs) (v0.6.4-a1)
+* [rust-tinysegmenter](https://github.com/woxtu/rust-tinysegmenter) (v0.1.1)
 
-For Vaporetto and KyTea, we used the compact SVM model downloaded from [KyTea Models](http://www.phontron.com/kytea/model.html) page.
-For MeCab, Kuromoji, and Lindera, we used IPADIC bundled in each software.
-For Sudachi and sudachi.rs, we used sudachi-dictionary-20210802-core.
+For Vaporetto and KyTea, we used the compact SVM model based on BCCWJ and UniDic downloaded from [KyTea Models](http://www.phontron.com/kytea/model.html) page.
+For MeCab, we used IPADic and UniDic.
+For Lindera, we used UniDic.
+For sudachi.rs, we used sudachi-dictionary-20210802-core based on UniDic.
 
 We tokenized *[I Am a Cat (by Soseki Natsume)](https://www.aozora.gr.jp/cards/000148/card789.html)*, which is available at Aozora Bunko, and measured elapsed time 100 times for each software.
 
@@ -23,16 +23,20 @@ The following is the specification of the used machine:
 - CPU: Intel(R) Core(TM) i7-8086K CPU @ 4.00GHz
 - Memory: 64GiB
 - OS: CentOS Linux release 7.5.1804 (Core)
+- Compilers:
+  - Rust: 1.60.0
+  - GCC: 11.2.0
 
 # Results
 
-| Tool Name (version) | Speed [M chars/s] | STD           |
-| ------------------- | -----------------:| -------------:|
-| KyTea               |             1.460 |         0.012 |
-| Vaporetto           |        **12.059** |         0.157 |
-|                     |                   |               |
-| MeCab               |             4.606 |         0.060 |
-| Kuromoji            |             1.472 |         0.089 |
-| Lindera             |             1.464 |         0.021 |
-| Sudachi             |             0.320 |         0.023 |
-| sudachi.rs          |             0.994 |         0.011 |
+| Tool Name            | Elapsed Time [ms] | STD           |
+| -------------------- | -----------------:| -------------:|
+| KyTea                |             219.6 |           2.9 |
+| Vaporetto            |              29.0 |           0.6 |
+| Vaporetto (charwise) |              25.3 |           0.4 |
+| rust-tinysegmenter   |             272.7 |           6.1 |
+|                      |                   |               |
+| MeCab (IPADic)       |             102.9 |           1.8 |
+| MeCab (UniDic)       |             255.1 |           3.1 |
+| Lindera              |             397.1 |           7.1 |
+| sudachi.rs           |             286.2 |           4.7 |
