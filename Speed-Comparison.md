@@ -5,7 +5,7 @@ This wiki shows the analysis speed of Vaporetto and other tokenizers and morphol
 We compared the following softwares:
 
 * [KyTea](http://www.phontron.com/kytea/) (2020-04-03)
-* [Vaporetto](https://github.com/legalforce-research/vaporetto) (v0.4.0)
+* [Vaporetto](https://github.com/daac-tools/vaporetto) (v0.4.0)
 * [MeCab](https://taku910.github.io/mecab/) (2020-09-14)
 * [Lindera](https://github.com/lindera-morphology/lindera) (v0.13.2)
 * [sudachi.rs](https://github.com/WorksApplications/sudachi.rs) (v0.6.4-a1)
