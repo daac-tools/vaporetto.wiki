@@ -1,1 +1,1 @@
-Welcome to the vaporetto wiki!
+[[Speed Comparison]]
